@@ -13,6 +13,8 @@ import '../../routing/conditions.dart';
 import '../../routing/network.dart';
 import '../../routing/router.dart';
 import '../../shared/providers/providers.dart';
+import '../../shared/services/review_prompt.dart';
+import '../../shared/services/share_text.dart';
 import '../../shared/widgets/location_prompt.dart';
 import '../../shared/widgets/screen_header.dart';
 import '../ai/widgets/ai_concierge_sheet.dart';
@@ -286,8 +288,26 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
             label: const Text('Save'),
           ),
         ),
+        const SizedBox(width: AppSpacing.sm),
+        IconButton.outlined(
+          tooltip: 'Share route',
+          onPressed: () => _shareRoute(route),
+          icon: const Icon(Icons.share_outlined),
+        ),
       ],
     );
+  }
+
+  void _shareRoute(PlannedRoute route) {
+    final to = ref.read(routeToProvider);
+    if (to == null) return;
+    shareText(routeShareText(
+      from: ref.read(routeFromProvider)?.name,
+      to: to.name,
+      lengthM: route.lengthM,
+      bridges: route.bridgeCount,
+      usesStreet: route.usesStreet,
+    )).catchError((_) {});
   }
 
   /// From / To in one card, with swap — the familiar maps-app pattern.
@@ -552,6 +572,9 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
       _unavailable = options.isEmpty ? unavailable.take(1).toList() : unavailable;
       _selectedIndex = 0;
     });
+    if (options.isNotEmpty) {
+      countRouteDayAndMaybeAsk(ref.read(localStorageProvider)).catchError((_) {});
+    }
   }
 
   static bool _sameRoute(PlannedRoute a, PlannedRoute b) =>
@@ -667,7 +690,8 @@ class _RouteScreenState extends ConsumerState<RouteScreen> {
       return;
     }
     final nameController = TextEditingController(text: '${from.name} → ${to.name}');
-    var isRoutine = false;
+    // The first saved route goes on the map by default: one-tap commute.
+    var isRoutine = ref.read(savedRoutesProvider).isEmpty;
 
     showDialog(
       context: context,
