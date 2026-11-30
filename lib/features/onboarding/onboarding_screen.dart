@@ -25,9 +25,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   static const _pages = [
     _OnboardPage(
-      title: 'The +15, finally easy',
-      body: 'The +15 is Calgary’s network of heated indoor bridges, 15 feet above the '
-          'downtown streets. 16 km, 100+ buildings, one calm map.',
+      title: 'Skip the cold. Take the +15.',
+      body: 'The +15 is Calgary’s network of enclosed bridges, 15 feet above the '
+          'downtown streets. 16 km, 109 buildings, one calm map.',
     ),
     _OnboardPage(
       icon: Icons.navigation_rounded,

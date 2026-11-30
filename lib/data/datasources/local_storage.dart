@@ -135,6 +135,17 @@ class LocalStorage {
 
   Future<void> setArrivals(int n) => Hive.box<dynamic>(_prefsBox).put('arrivals', n);
 
+  /// Distinct days a route was planned, and the last one as yyyymmdd.
+  int getRouteDays() => Hive.box<dynamic>(_prefsBox).get('routeDays', defaultValue: 0) as int;
+
+  int? getLastRouteDay() => Hive.box<dynamic>(_prefsBox).get('lastRouteDay') as int?;
+
+  Future<void> setRouteDay(int day, int count) async {
+    final box = Hive.box<dynamic>(_prefsBox);
+    await box.put('lastRouteDay', day);
+    await box.put('routeDays', count);
+  }
+
   /// How many times, and when last, the Play rating prompt was requested.
   int getReviewAsks() => Hive.box<dynamic>(_prefsBox).get('reviewAsks', defaultValue: 0) as int;
 

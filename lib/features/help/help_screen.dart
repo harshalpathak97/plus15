@@ -7,6 +7,7 @@ import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/providers/providers.dart';
+import '../../shared/services/share_text.dart';
 import '../../shared/widgets/contact.dart';
 import '../../shared/widgets/glass_card.dart';
 
@@ -203,6 +204,10 @@ class HelpScreen extends ConsumerWidget {
                 _actionRow(context, Icons.star_outline_rounded, 'Rate Plus 15',
                     'A rating on Google Play helps others find it.',
                     () => openLink(context, AppConstants.playStoreUrl)),
+                const Divider(indent: 56),
+                _actionRow(context, Icons.share_outlined, 'Share Plus 15',
+                    'Send it to a colleague who works downtown.',
+                    () => shareText(appShareText()).catchError((_) {})),
                 const Divider(indent: 56),
                 _actionRow(context, Icons.privacy_tip_outlined, 'Privacy policy',
                     'What the app sends, and to whom.',
