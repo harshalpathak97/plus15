@@ -1,0 +1,26 @@
+body { font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #121417; background: #F4F4F1; margin: 0; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.1; margin: 8px 0 12px; overflow-wrap: anywhere; }
+h2 { font-size: 22px; margin: 40px 0 8px; }
+h3 { font-size: 17px; margin: 20px 0 4px; }
+p, li { color: #2b2f35; max-width: 680px; }
+.muted, footer p { color: #5D626A; font-size: 15px; }
+a { color: #0B7C74; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; font-size: 15px; margin-bottom: 20px; }
+nav a { text-decoration: none; }
+.mark { display: inline-block; background: #121417; color: #fff; font-weight: 800; border-radius: 12px; padding: 6px 12px; text-decoration: none; }
+.badge img { width: 200px; height: auto; margin: 8px 0 0 -12px; display: block; }
+.cta-box { background: #fff; border: 1px solid #E6E5E0; border-radius: 16px; padding: 20px 24px; margin: 40px 0 0; }
+.cta-box h2 { margin-top: 0; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0 0; }
+.shots img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr 1fr; } .shots img:nth-child(3) { display: none; } }
+table { border-collapse: collapse; width: 100%; max-width: 720px; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid #E6E5E0; vertical-align: top; }
+th { color: #5D626A; font-weight: 600; }
+.cols { columns: 2 240px; column-gap: 32px; padding-left: 20px; }
+.cols li { break-inside: avoid; }
+.video { display: block; position: relative; max-width: 360px; border-radius: 16px; overflow: hidden; }
+.video img { width: 100%; height: auto; display: block; }
+.video span { position: absolute; inset: auto 12px 12px 12px; background: rgba(18,20,23,.85); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 600; text-align: center; }
+footer { margin-top: 56px; border-top: 1px solid #E6E5E0; padding-top: 16px; }
